@@ -170,10 +170,14 @@ input:focus-visible,
 
 .answer-buttons #got-it:active { background: var(--red-dark); }
 
-.finish-screen { place-items: center; }
+.finish-screen {
+  align-items: center;
+  justify-items: stretch;
+}
 
 .finish-card {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   display: grid;
   gap: 12px;
   border: 1px solid var(--line);
