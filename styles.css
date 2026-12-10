@@ -27,7 +27,7 @@ button { cursor: pointer; }
   max-width: 100%;
   min-height: 100svh;
   margin: 0 auto;
-  padding: 18px;
+  padding: 18px max(18px, env(safe-area-inset-right)) 18px max(18px, env(safe-area-inset-left));
 }
 
 [hidden] { display: none !important; }
@@ -197,7 +197,7 @@ input:focus-visible,
 }
 
 @media (max-height: 620px) {
-  .app { padding: 10px 18px; }
+  .app { padding: 10px max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left)); }
   .setup-screen, .practice-screen, .finish-screen { min-height: calc(100svh - 20px); }
   .practice-screen { grid-template-rows: auto minmax(210px, 1fr) auto; }
   .word-card { min-height: 210px; }
