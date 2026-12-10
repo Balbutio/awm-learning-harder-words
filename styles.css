@@ -1,0 +1,206 @@
+:root {
+  --page: #efeee9;
+  --paper: #fff;
+  --ink: #373938;
+  --muted: #71746f;
+  --line: #cacbc5;
+  --red: #b9323b;
+  --red-dark: #96303a;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible", "Trebuchet MS", sans-serif;
+}
+
+button, select, input { font: inherit; }
+button, select, input { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+
+.app {
+  width: min(680px, 100%);
+  max-width: 100%;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+[hidden] { display: none !important; }
+
+.setup-screen, .practice-screen, .finish-screen { min-height: calc(100svh - 36px); }
+.setup-screen, .finish-screen { display: grid; }
+.setup-screen { align-content: center; gap: 18px; }
+
+.setup-subheading {
+  margin: 0;
+  text-align: center;
+  font-family: "Atkinson Hyperlegible", "Trebuchet MS", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--red);
+}
+
+.setup-form {
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  padding: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label, .repeat-field strong { font-weight: 700; }
+.field small, .repeat-field small { color: var(--muted); font-size: 14px; }
+
+select, input[type="number"] {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 10px;
+}
+
+.repeat-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #dfdfd8;
+  border-bottom: 1px solid #dfdfd8;
+  padding: 8px 2px;
+}
+
+.repeat-field span { display: grid; gap: 2px; }
+.repeat-field input { width: 24px; height: 24px; accent-color: var(--red); }
+
+.start-button {
+  min-height: 56px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+.start-button:active { background: var(--red-dark); }
+
+.start-button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.answer-buttons button:focus-visible {
+  outline: 3px solid #bfc0ba;
+  outline-offset: 3px;
+}
+
+.practice-screen {
+  display: grid;
+  grid-template-rows: auto minmax(250px, 1fr) auto;
+  gap: 12px;
+}
+
+.practice-progress {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.progress-track {
+  height: 6px;
+  background: #deded7;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 10%;
+  background: var(--red);
+  transition: width 180ms ease;
+}
+
+.word-card {
+  min-height: 250px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: center;
+}
+
+#word {
+  margin: 0;
+  padding: 12px;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-size: 112px;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.answer-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.answer-buttons button {
+  min-height: 62px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.answer-buttons #got-it {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.answer-buttons #got-it:active { background: var(--red-dark); }
+
+.finish-screen { place-items: center; }
+
+.finish-card {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 28px 18px 18px;
+  text-align: center;
+}
+
+.finish-card h1 {
+  margin: 0;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-size: 42px;
+}
+
+.finish-result { margin: 0 0 8px; color: var(--muted); }
+.finish-card .start-button { width: 100%; }
+
+@media (max-width: 430px) {
+  #word { font-size: 82px; }
+}
+
+@media (max-height: 620px) {
+  .app { padding: 10px 18px; }
+  .setup-screen, .practice-screen, .finish-screen { min-height: calc(100svh - 20px); }
+  .practice-screen { grid-template-rows: auto minmax(210px, 1fr) auto; }
+  .word-card { min-height: 210px; }
+  #word { font-size: 72px; }
+  .answer-buttons button { min-height: 54px; }
+}

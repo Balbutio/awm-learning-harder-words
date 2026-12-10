@@ -1,2 +1,3 @@
 # awm-learning-harder-words
-Learning harder to read words (for Riverside Primary reception)
+
+A small, simple, device-friendly web app for practicing "harder to read and spell words" for reception at Riverside Primary (Hereford).
