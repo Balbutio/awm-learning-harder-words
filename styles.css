@@ -20,7 +20,7 @@ body {
 
 button, select, input { font: inherit; }
 button, select, input { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
+button { cursor: pointer; touch-action: manipulation; }
 
 .app {
   width: min(680px, 100%);
