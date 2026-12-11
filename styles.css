@@ -154,10 +154,15 @@ input:focus-visible,
 #item {
   margin: 0;
   padding: 12px;
-  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-family: "ABeeZee", "Atkinson Hyperlegible", "Trebuchet MS", sans-serif;
   font-size: 112px;
   line-height: 1;
   overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+}
+
+#item.spaced-item {
+  letter-spacing: 0.08em;
 }
 
 .learning-note {

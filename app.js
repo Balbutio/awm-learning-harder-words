@@ -57,6 +57,8 @@ function buildSession(count) {
 
 function showWord() {
   const entry = state.items[state.index];
+  const isShortSoundChunk = /^[A-Za-z]{2,3}$/.test(entry.item);
+  const itemClass = isShortSoundChunk ? "spaced-item" : "";
   const description = entry.description
     ? `<p class="learning-desc">${entry.description}</p>`
     : "";
@@ -67,7 +69,7 @@ function showWord() {
     ? `<div class="learning-copy">${description}${rhyme}</div>`
     : "";
 
-  els.wordArea.innerHTML = `<div class="learning-main"><h1 id="item">${entry.item}</h1></div>${supportText}`;
+  els.wordArea.innerHTML = `<div class="learning-main"><h1 id="item" class="${itemClass}">${entry.item}</h1></div>${supportText}`;
   els.progressLabel.textContent = `Items ${state.index + 1} of ${state.items.length}`;
   els.progressBar.style.width = `${((state.index + 1) / state.items.length) * 100}%`;
 }
