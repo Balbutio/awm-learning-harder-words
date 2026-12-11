@@ -162,7 +162,7 @@ input:focus-visible,
 }
 
 #item.spaced-item {
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
 }
 
 .learning-note {
