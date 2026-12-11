@@ -36,11 +36,18 @@ button { cursor: pointer; touch-action: manipulation; }
 .setup-screen, .finish-screen { display: grid; }
 .setup-screen { align-content: center; gap: 18px; }
 
+.setup-heading {
+  margin: 0;
+  text-align: center;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-size: clamp(32px, 8vw, 42px);
+}
+
 .setup-subheading {
   margin: 0;
   text-align: center;
   font-family: "Atkinson Hyperlegible", "Trebuchet MS", sans-serif;
-  font-size: 30px;
+  font-size: clamp(18px, 4vw, 22px);
   font-weight: 800;
   color: var(--red);
 }
@@ -61,6 +68,13 @@ button { cursor: pointer; touch-action: manipulation; }
 
 .field label, .repeat-field strong { font-weight: 700; }
 .field small, .repeat-field small { color: var(--muted); font-size: 14px; }
+
+.short-desc {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
 
 select, input[type="number"] {
   width: 100%;
@@ -128,7 +142,7 @@ input:focus-visible,
   transition: width 180ms ease;
 }
 
-.word-card {
+.learning-card {
   min-height: 250px;
   display: grid;
   place-items: center;
@@ -170,14 +184,10 @@ input:focus-visible,
 
 .answer-buttons #got-it:active { background: var(--red-dark); }
 
-.finish-screen {
-  align-items: center;
-  justify-items: stretch;
-}
+.finish-screen { place-items: center; }
 
 .finish-card {
-  width: auto;
-  max-width: 100%;
+  width: min(100%, 640px);
   display: grid;
   gap: 12px;
   border: 1px solid var(--line);
@@ -187,14 +197,17 @@ input:focus-visible,
   text-align: center;
 }
 
+.finish-card > * { min-width: 0; }
+
 .finish-card h1 {
   margin: 0;
   font-family: "Nunito", "Trebuchet MS", sans-serif;
-  font-size: 42px;
+  font-size: clamp(32px, 8vw, 42px);
+  overflow-wrap: anywhere;
 }
 
 .finish-result { margin: 0 0 8px; color: var(--muted); }
-.finish-card .start-button { width: 100%; }
+.finish-card .start-button { width: 100%; max-width: 100%; }
 
 @media (max-width: 430px) {
   #word { font-size: 82px; }
@@ -204,7 +217,7 @@ input:focus-visible,
   .app { padding: 10px max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left)); }
   .setup-screen, .practice-screen, .finish-screen { min-height: calc(100svh - 20px); }
   .practice-screen { grid-template-rows: auto minmax(210px, 1fr) auto; }
-  .word-card { min-height: 210px; }
+  .learning-card { min-height: 210px; }
   #word { font-size: 72px; }
   .answer-buttons button { min-height: 54px; }
 }

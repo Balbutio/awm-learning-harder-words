@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#efeee9" />
-    <title>Reading Words</title>
+    <title>Sounds & Reading Helper (by Ari's Dad)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
@@ -13,42 +13,44 @@
   <body>
     <main class="app">
       <section id="setup-screen" class="setup-screen">
-        <p class="setup-subheading">Harder to Read and Spell Words</p>
+        <h1 class="setup-heading">Sounds & Reading Helper</h1>
+        <p class="setup-subheading">Learning for sounds and harder to read words</p>
 
         <form id="start-form" class="setup-form">
           <div class="field">
-            <label for="set-select">Word set</label>
+            <label for="set-select">Practice pack</label>
             <select id="set-select" name="set"></select>
           </div>
 
           <div class="field">
-            <label for="word-count">Number of words</label>
-            <input id="word-count" name="wordCount" type="number" min="5" max="20" inputmode="numeric" value="10" />
-            <small id="set-size-note">There are 10 words in this set</small>
+            <label for="item-count">Number of items</label>
+            <input id="item-count" name="itemCount" type="number" min="5" max="30" inputmode="numeric" value="10" />
+            <small id="set-size-note">There are 10 items in this set</small>
           </div>
 
-          <label class="repeat-field" for="repeat-words">
+          <label class="repeat-field" for="repeat-items">
             <span>
-              <strong>Repeat words</strong>
-              <small>Words might come up more than once</small>
+              <strong>Include repeats?</strong>
+              <small>Items might come up more than once</small>
             </span>
-            <input id="repeat-words" type="checkbox" />
+            <input id="repeat-items" type="checkbox" />
           </label>
 
           <button class="start-button" type="submit">Start</button>
         </form>
+        <p class="short-desc">A free web app inspired by ELS and the wonderful teachers of Riverside Primary School Hereford to assist our little ones on their learning journeys.</p>
       </section>
 
       <section id="practice-screen" class="practice-screen" hidden aria-live="polite">
         <div class="practice-progress">
-          <span id="progress-label">Words 1 of 10</span>
+          <span id="progress-label">Items 1 of 10</span>
           <div class="progress-track" aria-hidden="true">
             <div id="progress-bar"></div>
           </div>
         </div>
 
-        <div id="word-area" class="word-card" aria-labelledby="word">
-          <h1 id="word">the</h1>
+        <div id="learning-area" class="learning-card" aria-labelledby="item">
+          <h1 id="item">the</h1>
         </div>
 
         <div class="answer-buttons" aria-label="Choose how you got on">
@@ -60,13 +62,13 @@
       <section id="finish-screen" class="finish-screen" hidden aria-labelledby="finish-title">
         <div class="finish-card">
           <h1 id="finish-title">Congratulations</h1>
-          <p id="finish-result">You got 10 words</p>
+          <p id="finish-result">You got 10 items</p>
           <button id="back-to-start" class="start-button" type="button">Back to start</button>
         </div>
       </section>
     </main>
 
-    <script src="words.js"></script>
+    <script src="packs.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
