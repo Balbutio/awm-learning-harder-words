@@ -113,7 +113,7 @@ window.PRACTICE_PACKS = [
       { item: "lip" },
       { item: "jet" },
       { item: "hug" },
-      { item: "gum" },
+      { item: "yes" },
       { item: "bus" },
       { item: "vet"}
     ]
@@ -130,7 +130,7 @@ window.PRACTICE_PACKS = [
       { item: "pink" },
       { item: "quiz" },
       { item: "bell" },
-      { item: "cuff" },
+      { item: "huff" },
       { item: "miss" },
       { item: "buzz" },
       { item: "frog" },
