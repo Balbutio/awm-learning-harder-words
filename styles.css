@@ -66,8 +66,8 @@ button { cursor: pointer; touch-action: manipulation; }
   gap: 6px;
 }
 
-.field label, .repeat-field strong { font-weight: 700; }
-.field small, .repeat-field small { color: var(--muted); font-size: 14px; }
+.field label { font-weight: 700; }
+.field small { color: var(--muted); font-size: 14px; }
 
 .short-desc {
   margin: 0;
@@ -85,19 +85,6 @@ select, input[type="number"] {
   color: var(--ink);
   padding: 8px 10px;
 }
-
-.repeat-field {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-top: 1px solid #dfdfd8;
-  border-bottom: 1px solid #dfdfd8;
-  padding: 8px 2px;
-}
-
-.repeat-field span { display: grid; gap: 2px; }
-.repeat-field input { width: 24px; height: 24px; accent-color: var(--red); }
 
 .start-button {
   min-height: 56px;
@@ -145,19 +132,48 @@ input:focus-visible,
 .learning-card {
   min-height: 250px;
   display: grid;
-  place-items: center;
+  grid-template-rows: 1fr auto;
+  align-items: stretch;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
   text-align: center;
 }
 
-#word {
+.learning-main {
+  display: grid;
+  place-items: center;
+}
+
+.learning-copy {
+  display: grid;
+  gap: 4px;
+  padding: 0 16px 14px;
+}
+
+#item {
   margin: 0;
   padding: 12px;
   font-family: "Nunito", "Trebuchet MS", sans-serif;
   font-size: 112px;
   line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.learning-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.learning-desc {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
@@ -210,7 +226,7 @@ input:focus-visible,
 .finish-card .start-button { width: 100%; max-width: 100%; }
 
 @media (max-width: 430px) {
-  #word { font-size: 82px; }
+  #item { font-size: 82px; }
 }
 
 @media (max-height: 620px) {
@@ -218,6 +234,6 @@ input:focus-visible,
   .setup-screen, .practice-screen, .finish-screen { min-height: calc(100svh - 20px); }
   .practice-screen { grid-template-rows: auto minmax(210px, 1fr) auto; }
   .learning-card { min-height: 210px; }
-  #word { font-size: 72px; }
+  #item { font-size: 72px; }
   .answer-buttons button { min-height: 54px; }
 }

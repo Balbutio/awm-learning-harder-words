@@ -7,7 +7,6 @@ const els = {
   set: $("#set-select"),
   count: $("#item-count"),
   note: $("#set-size-note"),
-  repeats: $("#repeat-items"),
   wordArea: $("#learning-area"),
   progressLabel: $("#progress-label"),
   progressBar: $("#progress-bar"),
@@ -30,16 +29,19 @@ const showScreen = (screen) => {
 
 function updateSetDefaults() {
   state.setIndex = Number(els.set.value);
-  const size = currentSet().items.length;
-  els.count.value = size;
-  els.repeats.checked = false;
+  const set = currentSet();
+  const size = set.items.length;
+  const defaultCount = Math.min(30, Math.max(5, Number(set.defaultCount) || 10));
+
+  els.count.value = defaultCount;
   els.note.textContent = `There are ${size} items in this set`;
 }
 
-function buildSession(count, allowRepeats) {
+function buildSession(count) {
   const source = currentSet().items;
-  if (!allowRepeats || count <= source.length) return shuffle(source).slice(0, count);
+  const allowRepeats = count > source.length;
 
+  if (!allowRepeats) return shuffle(source).slice(0, count);
   if (source.length < 2) return Array(count).fill(source[0]);
 
   const out = [];
@@ -55,7 +57,17 @@ function buildSession(count, allowRepeats) {
 
 function showWord() {
   const entry = state.items[state.index];
-  els.wordArea.innerHTML = `<h1 id="word">${entry.item}</h1>`;
+  const description = entry.description
+    ? `<p class="learning-desc">${entry.description}</p>`
+    : "";
+  const rhyme = entry.rhyme
+    ? `<p class="learning-note">${entry.rhyme}</p>`
+    : "";
+  const supportText = description || rhyme
+    ? `<div class="learning-copy">${description}${rhyme}</div>`
+    : "";
+
+  els.wordArea.innerHTML = `<div class="learning-main"><h1 id="item">${entry.item}</h1></div>${supportText}`;
   els.progressLabel.textContent = `Items ${state.index + 1} of ${state.items.length}`;
   els.progressBar.style.width = `${((state.index + 1) / state.items.length) * 100}%`;
 }
@@ -73,15 +85,12 @@ window.PRACTICE_PACKS.forEach((set, index) => els.set.add(new Option(set.name, i
 updateSetDefaults();
 
 els.set.addEventListener("change", updateSetDefaults);
-els.count.addEventListener("input", () => {
-  if (Number(els.count.value) > currentSet().items.length) els.repeats.checked = true;
-});
 
 els.form.addEventListener("submit", (event) => {
   event.preventDefault();
   const count = Math.min(30, Math.max(5, Number.parseInt(els.count.value, 10) || 5));
   els.count.value = count;
-  state.items = buildSession(count, els.repeats.checked);
+  state.items = buildSession(count);
   state.index = 0;
   state.got = 0;
   showScreen("practice");
